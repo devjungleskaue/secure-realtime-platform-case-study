@@ -88,3 +88,32 @@ The system collects data for an active workflow, returns small projections to ea
 Docker Compose packages the application, database, proxy, and maintenance jobs. Startup validates every required secret before accepting traffic. Migrations are versioned and run through a one-shot job. Health checks restart failed processes, while scheduled database backups follow a written restore procedure.
 
 A container orchestrator would add another failure surface here. I would revisit that choice only if the deployment model or scaling needs change.
+
+
+## Interface work, described rather than shown
+
+The publication boundary keeps product screenshots out of this repository, so this section describes the interface problem and the reasoning instead. The diagrams below are recreations with generic names, not exports.
+
+The product had a working but generic look, and the brief was to move it to an approved visual direction across every screen. Two findings mattered more than any styling choice.
+
+**The typefaces were different.** The approved reference used one type family and the running application used another. Every other token could match and the result would still read as a different product, because the shape of each letter was wrong. This was the single largest cause of the mismatch, and it was invisible in a color-by-color comparison.
+
+**The reference was drawn at model scale.** Its frames were roughly three quarters the width of a real handset, so every literal size in it was proportionally smaller. Copying values directly would have produced text at around eight pixels on a real phone. The port multiplied dimensional values by a fixed factor and recorded that factor in the stylesheet header, so the next person changing a size knows which space it lives in.
+
+```mermaid
+flowchart TB
+    R["Approved reference<br/>drawn at model scale"] -->|"typeface match"| A["Application"]
+    R -->|"dimensions x scale factor"| A
+    A --> C["Automated comparison<br/>reference value vs applied value"]
+    C -->|"mismatch fails"| A
+```
+
+Rather than judging fidelity by eye, a script compares specific declarations in the reference against what the application applies, accounting for the scale factor. It covers colors, concentric corner radii, the type scale, and letter spacing. Two early failures were the comparison's own fault: it compared `.24` against `0.24` as text rather than as numbers.
+
+That script has one deliberate limit. It only covers pieces the application actually uses. An earlier version of the port copied the entire reference stylesheet "for completeness" and sixteen classes arrived with no consumer at all. Removing them broke the comparison, which was still demanding one of the deleted pieces, and a checker that requires fidelity to dead code forces you to keep dead code.
+
+## What automated visual checks cannot reach
+
+Everything above was measured in a headless browser at a fixed viewport. That verifies structure, size, and contrast ratios. It says nothing about a camera control operated one-handed, a shutter button found by touch in a dark room, or a scannable code read off a dark textured background under venue lighting.
+
+Those remain open until the system runs on real hardware in the real space. I would rather name that gap than let a green check imply coverage it does not have.

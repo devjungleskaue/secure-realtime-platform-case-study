@@ -11,7 +11,21 @@ This repository has no executable copy of the private application. The checks be
 | Production build | Framework, bundling, rendering, and environment failures |
 | Smoke script | The main authenticated workflow across the API and database |
 
-The lint, TypeScript, and production-build checks passed when I prepared this case on July 21, 2026.
+The lint, TypeScript, and production-build checks passed when I last updated this case on July 27, 2026.
+
+## Turning a review finding into a permanent check
+
+The suite grew from failures, not from a coverage target. Each entry below started as something a review caught, and became a check because catching it once was not enough.
+
+| What a review found | Why it mattered | What the check now asserts |
+| --- | --- | --- |
+| A new table shipped without row-level security, three separate times | Each one held credentials or sensitive text. None were reachable that day, which is what made the omission invisible | Every table in the schema has row-level security enabled; the check fails on any new table that does not |
+| A shared operator password for two different stations, with the role taken from the request body | Whoever held one station's password could open the other, and one of them exposes door-desk data | Crossing the passwords returns unauthorized in both directions, and the application role cannot read the password hashes |
+| Read receipts implied by an unread counter | A "seen" signal nobody asked for changes how people behave in a product that sells anonymity | Reading marks only the reader's side, and the other participant observes no change |
+| A face photo traveling to a screen that did not need it | Hiding it in the component was not enough; the URL still reached that browser through the network tab and cache | The field is absent from the query result, and its path appears nowhere in the serialized response |
+| Two money-path tests that passed by day and failed after midnight | A window built from "now plus one hour" silently became an overnight window during the exact hours the product runs | Windows are anchored, and the overnight case exercises both branches of the rule |
+
+The last one is the reason I distrust a green suite that has never run at an unusual hour. The rule was correct; the test was lying, and it lied only during operating hours.
 
 ## Security checks
 
@@ -35,6 +49,8 @@ flowchart LR
 ```
 
 The useful artifact is the link between a risk, the change that addresses it, and a check another developer can run later. A one-time audit PDF would go stale too quickly.
+
+Two habits came out of this loop. First, a check that encodes a *decision* is worth more than one that encodes an output: "reading does not notify the other side" survives a refactor that renames every function involved. Second, when the same mistake happens three times, the fix is not more discipline. It is a check that walks the whole schema, because the fourth time is already scheduled.
 
 ## Claims I am not making
 

@@ -77,6 +77,12 @@ On July 21, 2026, the private codebase passed:
 
 The project also has smoke scripts, authorization and replay tests, load scenarios, a STRIDE threat model, remediation notes, and restore procedures. Those inputs and results stay with the private repository.
 
+Alongside those, a set of database-backed suites each pin one decision rather than one output: crossing two station passwords must fail in both directions, reading a conversation must not signal anything to the other participant, an internal screen must not receive a face photo it has no use for, and every table in the schema must have row-level security. They exist because a review found each of those, and finding it once was not enough.
+
+## On screenshots
+
+This repository has none, by the rule in the publication boundary. The product handles national identifiers, face photos, and location-adjacent data for real people, and a screenshot is an export of the private project regardless of how careful the framing is. The interface work is described in the architecture notes instead, with recreated diagrams. I would rather walk through the real screens in a call than publish them.
+
 ## What is in this repository
 
 - [Architecture](docs/architecture.md)
