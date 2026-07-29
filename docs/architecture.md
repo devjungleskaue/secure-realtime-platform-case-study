@@ -114,6 +114,6 @@ That script has one deliberate limit. It only covers pieces the application actu
 
 ## What automated visual checks cannot reach
 
-Everything above was measured in a headless browser at a fixed viewport. That verifies structure, size, and contrast ratios. It says nothing about a camera control operated one-handed, a shutter button found by touch in a dark room, or a scannable code read off a dark textured background under venue lighting.
+Everything above was measured in a headless browser at a fixed viewport. That catches structure and contrast, and it is worth running. It also stops well short of the things that actually go wrong at a door: a shutter button you have to find by touch in a dark room, or a code that scans fine on a monitor and fights you on a dark textured background under venue lighting.
 
 Those remain open until the system runs on real hardware in the real space. I would rather name that gap than let a green check imply coverage it does not have.

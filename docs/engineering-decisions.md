@@ -44,7 +44,7 @@ Encryption lowers the impact of a storage leak, but it does not answer how long 
 
 Turning things down shaped the system as much as building them.
 
-A cross-site reputation signal was designed, reviewed, and written, and it ships **disabled**. The written opinion recommends waiting until more than one site is live, because the benefit only exists at that point while the privacy cost exists immediately. The identifier is a keyed hash whose secret never leaves the edge; if that secret leaks, the identifier becomes brute-forceable back to a national ID. That single fact is why the feature is opt-in per site rather than a configuration default.
+A cross-site reputation signal is built and ships disabled. The written opinion recommends waiting until more than one site is live, because the benefit only exists at that point while the privacy cost exists immediately. The identifier is a keyed hash whose secret never leaves the edge; if that secret leaks, the identifier becomes brute-forceable back to a national ID. That single fact is why the feature is opt-in per site rather than a configuration default.
 
 Automated face matching for re-entry was requested and declined for now. It is biometric data under the applicable regulation, and it deserves its own written assessment before it becomes code, the same way the cross-site signal did. The current flow keeps a human comparing a photo, which is slower and accountable.
 
