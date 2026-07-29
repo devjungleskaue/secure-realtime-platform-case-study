@@ -81,7 +81,11 @@ This keeps the gateway stateless and stops it from becoming another place that u
 
 ## Data lifecycle
 
-The system collects data for an active workflow, returns small projections to each screen, and expires records through explicit lifecycle rules. Recoverable private values are encrypted. Lookup-only identifiers are keyed hashes. Aggregated operations data is kept separate from identifiable records.
+Short data lifetime is the product, not a compliance checkbox, and that changes what the default looks like. Records expire through explicit rules rather than accumulating until someone remembers to prune them.
+
+Each screen gets a small projection built for what it does, and nothing more. That sounds obvious and is the rule I broke most often: it is easy to reuse a wide query and let a screen ignore the fields it does not need, which works right up until the field is a photograph of someone's face.
+
+Values that must be recovered are encrypted. Values only ever compared for equality are keyed hashes, so the stored form is useless on its own. Aggregated operational figures live apart from anything identifiable.
 
 ## Deployment and recovery
 
